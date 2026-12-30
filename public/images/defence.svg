@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#0f172a"/>
+  <rect x="100" y="100" width="200" height="120" fill="#0072CE"/>
+  <rect x="120" y="120" width="160" height="80" fill="#FFFFFF"/>
+  <rect x="300" y="100" width="200" height="120" fill="#000000"/>
+  <rect x="320" y="120" width="160" height="80" fill="#FFFFFF"/>
+  <rect x="500" y="100" width="200" height="120" fill="#C8102E"/>
+  <rect x="520" y="120" width="160" height="80" fill="#FFD700"/>
+  <text x="400" y="320" text-anchor="middle" fill="#FFFFFF" font-size="36" font-family="sans-serif">NATO</text>
+</svg>

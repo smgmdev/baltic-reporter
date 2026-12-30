@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+/*
+ * New Yorker-inspired design system: elegant black ink on white paper,
+ * serif display type for headlines, delicate hairlines, and a single
+ * refined accent red.
+ */
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, "Times New Roman", serif;
+  --font-display: var(--font-serif);
+
+  --color-ink: #121212;
+  --color-paper: #ffffff;
+  --color-hair: #e2e2e2;
+  --color-accent: #c41e3a; /* New Yorker red */
+  --color-up: #1a8754;
+  --color-down: #d70f24;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Top offset for the sticky side rails (share bar + Latest Articles). It must
+ * clear the sticky masthead (utility bar + masthead + section nav, ~9.5rem)
+ * plus a bit of breathing room so the rails pin a little below the header
+ * rather than flush against it. Raise/lower this to move the side content
+ * down/up. Keep ≥ header height (see <header> in app/layout.tsx).
+ */
+:root {
+  --header-offset: 12rem;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+/*
+ * Remove the blue browser focus ring and the mobile tap highlight site-wide
+ * (e.g. on the search/menu button, links, and form controls) per design
+ * preference. Hover/active states still provide visual feedback.
+ */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus,
+:focus-visible {
+  outline: none;
+}
+
+/* Force the global route-loader bar to use the theme red. */
+#nprogress .bar {
+  background: var(--color-accent) !important;
+}
+#nprogress .peg {
+  box-shadow: none !important;
+}
+
+/* Smooth slide-down entry for the inline search bar. */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-slide-down {
+  animation: slideDown 0.25s ease-out;
+}
+
+/* Elegant serif headlines with the measured rhythm of a magazine page. */
+.headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+/* Small uppercase category/eyebrow label. */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Wordmark — refined serif weight. */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Hide scrollbar on the horizontally-scrolling ticker. */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/*
+ * Article body typography. Rendered from trusted HTML, so styled by element
+ * here rather than with utility classes.
+ */
+.article-body {
+  font-family: var(--font-serif);
+  line-height: 1.7;
+  font-size: 1.125rem;
+  color: #1a1a1a;
+}
+.article-body > * + * {
+  margin-top: 1.4rem;
+}
+.article-body h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+}
+.article-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 2rem;
+}
+.article-body a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.article-body blockquote {
+  border-left: 3px solid var(--color-ink);
+  padding-left: 1.25rem;
+  font-size: 1.375rem;
+  font-style: normal;
+  font-weight: 500;
+  color: #111;
+}
+.article-body ul,
+.article-body ol {
+  padding-left: 1.5rem;
+}
+.article-body ul {
+  list-style: disc;
+}
+.article-body ol {
+  list-style: decimal;
+}
+
+/* Animated placeholder shown while a feature image decodes (ArticleImage). */
+.image-shimmer {
+  background: linear-gradient(
+    100deg,
+    var(--color-hair) 25%,
+    #f4f4f4 45%,
+    var(--color-hair) 65%
+  );
+  background-size: 200% 100%;
+  animation: image-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes image-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-shimmer {
+    animation: none;
+  }
+}

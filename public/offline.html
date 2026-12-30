@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Offline | Baltic Reporter</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: light dark; }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+        background: #0b0b0c;
+        color: #f5f5f5;
+        text-align: center;
+      }
+      .card { max-width: 28rem; }
+      img { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 20px; }
+      h1 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+      p { color: #a3a3a3; line-height: 1.5; margin: 0 0 1.5rem; }
+      button {
+        appearance: none;
+        border: 0;
+        border-radius: 9999px;
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #0b0b0c;
+        background: #fb923c;
+        cursor: pointer;
+      }
+      button:hover { background: #f97316; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <img src="/icon.svg" alt="Baltic Reporter" />
+      <h1>You're offline</h1>
+      <p>
+        We couldn't reach the network. Check your connection — pages you've
+        already opened are still available, and we'll reconnect automatically.
+      </p>
+      <button type="button" onclick="location.reload()">Try again</button>
+    </div>
+  </body>
+</html>

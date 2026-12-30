@@ -1,0 +1,58 @@
+// Prisma schema for Baltic Reporter.
+// DB: Supabase Postgres. DATABASE_URL = pooled (pgbouncer) connection,
+// DIRECT_URL = direct connection used for migrations.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+/// An author account. Login credentials + public author profile in one record.
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  /// URL-safe handle for the public author page: /author/[handle]
+  handle       String   @unique
+  avatar       String?
+  bio          String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  posts        Post[]
+}
+
+/// A published article, owned by its author.
+model Post {
+  id             String   @id @default(cuid())
+  slug           String   @unique
+  title          String
+  excerpt        String
+  contentHtml    String
+  /// Category slug from the static taxonomy in lib/posts.ts
+  category       String
+  /// Optional extra category slugs this post also appears under (cross-posting).
+  categories     String[] @default([])
+  tags           String[]
+  image          String
+  imageAlt       String
+  /// Optional attribution shown under the feature image, e.g. "ClassPass"
+  imageCredit    String?
+  readingMinutes Int
+  /// Which connected site this post belongs to (MediaSite.slug). Null = legacy
+  /// Media Broker content created before per-brand separation.
+  brand          String?
+  publishedAt    DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  authorId       String
+  author         User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([category])
+  @@index([authorId])
+  @@index([brand])
+}
