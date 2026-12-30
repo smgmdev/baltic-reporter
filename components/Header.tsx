@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/site";
 import { CATEGORIES } from "@/lib/posts";
 import { InlineSearch } from "@/components/InlineSearch";
 import { MainNav } from "@/components/MainNav";
+import { HeaderAdBanner } from "@/components/HeaderAdBanner";
 
 function SearchIcon({ className }: { className?: string }) {
   return (
@@ -17,19 +18,8 @@ function SearchIcon({ className }: { className?: string }) {
       fill="none"
       className={className}
     >
-      <circle
-        cx="8.5"
-        cy="8.5"
-        r="5.5"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M13 13L17 17"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
+      <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M13 13L17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -44,12 +34,7 @@ function CloseIcon({ className }: { className?: string }) {
       fill="none"
       className={className}
     >
-      <path
-        d="M5 5L15 15M15 5L5 15"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
+      <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -64,62 +49,52 @@ function MenuIcon({ className }: { className?: string }) {
       fill="none"
       className={className}
     >
+      <path d="M2 5H18M2 10H18M2 15H18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function BellIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 20 20"
+      aria-hidden="true"
+      fill="none"
+      className={className}
+    >
       <path
-        d="M2 5H18M2 10H18M2 15H18"
+        d="M10 2a5 5 0 00-5 5v3H3.5v1.5h13V10H15V7a5 5 0 00-5-5z"
         stroke="currentColor"
         strokeWidth="1.6"
-        strokeLinecap="round"
+        strokeLinejoin="round"
       />
+      <path d="M8 15a2 2 0 004 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
 
 /**
- * Scroll-aware masthead.
- *
- * At the top of the page the header is black with a white wordmark
- * (matching the provided New Yorker-style header image). Once the user
- * scrolls past the hero, the header locks to the top and switches to a
- * clean white background with dark text.
- *
- * The section nav is hidden by default and is revealed only when the user
- * scrolls back up; it hides again while scrolling down. On mobile, the
- * horizontal nav becomes a slide-in burger menu from the left.
+ * HuffPost-style masthead:
+ *  - full-width ad banner above the header
+ *  - dark teal utility bar with menu, alerts, search and CTAs
+ *  - large centred wordmark
+ *  - category nav
+ *  - latest headline ticker
  */
-export function Header() {
+export function Header({ latestPost }: { latestPost?: { title: string; slug: string } }) {
   const [scrolled, setScrolled] = useState(false);
-  const [navVisible, setNavVisible] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
-    const THRESHOLD = 10;
-
-    const onScroll = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 80);
-
-      const delta = currentScrollY - lastScrollY;
-      if (currentScrollY <= 0) {
-        setNavVisible(false);
-      } else if (delta < -THRESHOLD) {
-        // Scrolled up enough — reveal the nav.
-        setNavVisible(true);
-      } else if (delta > THRESHOLD) {
-        // Scrolled down enough — hide the nav.
-        setNavVisible(false);
-      }
-
-      lastScrollY = currentScrollY;
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 10);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu with the Escape key.
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setMobileMenuOpen(false);
@@ -127,8 +102,6 @@ export function Header() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
-
-  const isDark = !scrolled;
 
   const toggleSearch = () => {
     setMobileMenuOpen(false);
@@ -141,104 +114,138 @@ export function Header() {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-40 transition-colors duration-300 ${
-        isDark
-          ? "bg-black text-white"
-          : "border-b border-[var(--color-hair)] bg-white text-[var(--color-ink)] shadow-sm"
-      }`}
-    >
-      {/* Masthead — centred wordmark, mobile burger on the left, search on the right. */}
-      <div className="mx-auto grid max-w-7xl grid-cols-[2.5rem_1fr_2.5rem] items-center px-4 py-4">
-        <button
-          type="button"
-          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
-          onClick={toggleMobileMenu}
-          className={`flex items-center justify-self-center md:hidden ${
-            isDark
-              ? "text-white hover:text-gray-300"
-              : "text-[var(--color-ink)] hover:text-gray-600"
-          }`}
-        >
-          {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
-        </button>
+    <>
+      <HeaderAdBanner />
 
-        <Link
-          href="/"
-          className="col-start-2 text-center font-serif text-3xl font-medium tracking-tight sm:text-4xl"
-        >
-          {siteConfig.name}
-        </Link>
-
-        <button
-          type="button"
-          aria-label={searchOpen ? "Close search" : "Search"}
-          onClick={toggleSearch}
-          className={`flex items-center justify-self-center ${
-            isDark
-              ? "text-white hover:text-gray-300"
-              : "text-[var(--color-ink)] hover:text-gray-600"
-          }`}
-        >
-          {searchOpen ? <CloseIcon /> : <SearchIcon />}
-        </button>
-      </div>
-
-      {/* Desktop section nav — hidden while scrolling down, revealed on scroll up. */}
-      <div
-        className={`hidden overflow-hidden border-t transition-all duration-300 md:block ${
-          isDark
-            ? navVisible
-              ? "border-white/15"
-              : "border-transparent"
-            : navVisible
-              ? "border-[var(--color-hair)]"
-              : "border-transparent"
-        } ${navVisible ? "max-h-24 opacity-100" : "max-h-0 opacity-0"}`}
+      <header
+        className={`sticky top-0 z-40 bg-[#1e4d43] text-white transition-shadow duration-300 ${
+          scrolled ? "shadow-lg" : ""
+        }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-center px-4">
-          <MainNav categories={CATEGORIES} variant={isDark ? "dark" : "light"} />
+        {/* Utility bar */}
+        <div className="border-b border-white/10">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5">
+            <div className="flex items-center gap-3 md:gap-4">
+              <button
+                type="button"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                onClick={toggleMobileMenu}
+                className="flex items-center text-white/90 hover:text-white md:hidden"
+              >
+                {mobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+              </button>
+
+              <button
+                type="button"
+                aria-label="Alerts"
+                className="hidden items-center text-white/90 hover:text-white md:flex"
+              >
+                <BellIcon />
+              </button>
+
+              <button
+                type="button"
+                aria-label={searchOpen ? "Close search" : "Search"}
+                onClick={toggleSearch}
+                className="flex items-center text-white/90 hover:text-white"
+              >
+                {searchOpen ? <CloseIcon /> : <SearchIcon />}
+              </button>
+
+              <span className="hidden rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white md:inline-block">
+                Baltic News, Daily
+              </span>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <Link
+                href="/newsletters"
+                className="text-sm font-bold text-white/90 hover:text-white"
+              >
+                Subscribe
+              </Link>
+              <Link
+                href="/advertise"
+                className="rounded-full bg-[#e85d75] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#d64c64]"
+              >
+                Support Us
+              </Link>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile menu backdrop. */}
-      <div
-        aria-hidden="true"
-        onClick={() => setMobileMenuOpen(false)}
-        className={`fixed inset-0 z-30 bg-black/50 transition-opacity duration-300 md:hidden ${
-          mobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
-      />
-
-      {/* Mobile menu drawer — slides in from the left. */}
-      <nav
-        aria-label="Mobile sections"
-        className={`fixed bottom-0 left-0 top-0 z-50 w-72 max-w-[80vw] transform overflow-y-auto bg-black px-6 py-8 text-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
-          mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <Link
-          href="/"
-          className="block border-b border-white/15 py-4 text-lg text-gray-300 hover:text-white"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          Latest
-        </Link>
-        {CATEGORIES.map((c) => (
+        {/* Logo bar */}
+        <div className="py-5 text-center md:py-7">
           <Link
-            key={c.slug}
-            href={`/category/${c.slug}`}
-            className="block border-b border-white/15 py-4 text-lg text-gray-300 hover:text-white"
+            href="/"
+            className="font-sans text-4xl font-extrabold uppercase italic tracking-tight md:text-6xl"
+          >
+            {siteConfig.name}
+          </Link>
+        </div>
+
+        {/* Category nav */}
+        <div className="border-t border-white/10">
+          <div className="mx-auto max-w-7xl px-4">
+            <MainNav categories={CATEGORIES} variant="dark" />
+          </div>
+        </div>
+
+        {/* Latest headline ticker */}
+        {latestPost && (
+          <div className="bg-white text-[#1e4d43]">
+            <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-2">
+              <span className="shrink-0 text-xs font-extrabold uppercase tracking-wide text-[#c41e3a]">
+                Latest
+              </span>
+              <Link
+                href={`/article/${latestPost.slug}`}
+                className="truncate text-sm font-bold hover:underline md:text-base"
+              >
+                {latestPost.title}
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Mobile menu backdrop */}
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+          className={`fixed inset-0 z-30 bg-black/50 transition-opacity duration-300 md:hidden ${
+            mobileMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        />
+
+        {/* Mobile menu drawer */}
+        <nav
+          aria-label="Mobile sections"
+          className={`fixed bottom-0 left-0 top-0 z-50 w-80 max-w-[85vw] transform overflow-y-auto bg-[#1e4d43] px-6 py-8 text-white shadow-2xl transition-transform duration-300 ease-in-out md:hidden ${
+            mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
+        >
+          <Link
+            href="/"
+            className="block border-b border-white/15 py-4 text-lg font-bold text-white"
             onClick={() => setMobileMenuOpen(false)}
           >
-            {c.name}
+            Latest
           </Link>
-        ))}
-      </nav>
+          {CATEGORIES.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/category/${c.slug}`}
+              className="block border-b border-white/15 py-4 text-lg text-white/90 hover:text-white"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              {c.name}
+            </Link>
+          ))}
+        </nav>
 
-      {/* Inline search bar — opens under the section nav (or directly under
-          the masthead when the nav is hidden). */}
-      {searchOpen && <InlineSearch onClose={() => setSearchOpen(false)} />}
-    </header>
+        {/* Inline search */}
+        {searchOpen && <InlineSearch onClose={() => setSearchOpen(false)} />}
+      </header>
+    </>
   );
 }

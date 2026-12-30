@@ -10,6 +10,7 @@ import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { TopLoader } from "@/components/TopLoader";
 import { organizationLd, websiteLd } from "@/lib/jsonld";
 import { inter, playfair } from "./fonts";
+import { getAllPosts } from "@/lib/posts";
 
 /**
  * metadataBase makes every relative URL in child metadata (canonical, OG
@@ -83,12 +84,15 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0f172a",
+  themeColor: "#1e4d43",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const posts = await getAllPosts();
+  const latestPost = posts[0] ? { title: posts[0].title, slug: posts[0].slug } : undefined;
+
   return (
     <html lang={siteConfig.lang} className={`${inter.variable} ${playfair.variable}`}>
       <head>
@@ -101,7 +105,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <ScrollToTop />
         <TopLoader />
-        <Header />
+        <Header latestPost={latestPost} />
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
           {children}

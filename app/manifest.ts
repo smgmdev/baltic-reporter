@@ -16,7 +16,7 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     orientation: "portrait-primary",
     background_color: "#ffffff",
-    theme_color: "#0f172a",
+    theme_color: "#1e4d43",
     categories: ["news", "business", "magazines"],
     icons: [
       // "any" → normal launcher/tab icon; "maskable" → fills Android's adaptive
