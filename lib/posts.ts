@@ -165,7 +165,10 @@ async function dbPosts(): Promise<{ posts: Post[]; ok: boolean }> {
   try {
     const rows = await withDbRetry(() =>
       prisma.post.findMany({
-        where: { brand: "baltic-reporter" },
+        // The On Demand portal historically wrote this brand as both
+        // "balticreporter" and "baltic-reporter". Accept either so publishes
+        // never silently disappear from the homepage.
+        where: { brand: { in: ["baltic-reporter", "balticreporter"] } },
         orderBy: { publishedAt: "desc" },
         include: { author: { select: { name: true, handle: true, avatar: true, bio: true } } },
       }),

@@ -13,12 +13,14 @@ const prisma = new PrismaClient({
   datasources: { db: { url: process.env.DATABASE_WRITE_URL || process.env.DATABASE_URL } },
 });
 
+const BRANDS = ["baltic-reporter", "balticreporter"];
+
 (async () => {
-  const before = await prisma.post.count({ where: { brand: "baltic-reporter" } });
-  const result = await prisma.post.deleteMany({ where: { brand: "baltic-reporter" } });
-  const after = await prisma.post.count({ where: { brand: "baltic-reporter" } });
+  const before = await prisma.post.count({ where: { brand: { in: BRANDS } } });
+  const result = await prisma.post.deleteMany({ where: { brand: { in: BRANDS } } });
+  const after = await prisma.post.count({ where: { brand: { in: BRANDS } } });
   console.log(`Deleted ${result.count} Baltic Reporter articles (before: ${before}, after: ${after}).`);
-  console.log("WARNING: this database is shared across all media channels; only brand='baltic-reporter' rows were removed.");
+  console.log("WARNING: this database is shared across all media channels; only brand in " + JSON.stringify(BRANDS) + " rows were removed.");
   await prisma.$disconnect();
 })().catch(async (e) => {
   console.error(e);
