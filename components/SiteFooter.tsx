@@ -1,129 +1,187 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { CATEGORIES } from "@/lib/posts";
-import { SocialLinks } from "@/components/SocialLinks";
+import { ShareToggle } from "@/components/ShareToggle";
+import { FooterAdBanner } from "@/components/FooterAdBanner";
 
 /**
- * New Yorker-style footer: centered wordmark, hairline dividers,
- * multi-column link sections, legal links, and copyright.
+ * HuffPost-style footer: full-width ad banner above a dark teal footer
+ * with a large wordmark and multi-column link sections.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
-  return (
-    <footer className="mt-16 bg-[#0f0f0f] font-sans text-white">
-      <div className="mx-auto max-w-7xl px-4 py-12">
-        {/* Centered wordmark */}
-        <div className="flex justify-center border-b border-white/10 pb-8">
-          <Link
-            href="/"
-            className="font-serif text-3xl font-normal tracking-tight sm:text-4xl"
-          >
-            {siteConfig.name}
-          </Link>
-        </div>
+  const news = CATEGORIES.filter((c) =>
+    ["politics", "economy", "business", "society", "culture"].includes(c.slug),
+  );
+  const regions = CATEGORIES.filter((c) =>
+    ["estonia", "latvia", "lithuania", "russia-neighbours", "eu-nato"].includes(c.slug),
+  );
+  const topics = CATEGORIES.filter((c) =>
+    ["energy", "tech", "defence", "migration", "environment", "health"].includes(c.slug),
+  );
 
-        {/* Main link columns */}
-        <div className="grid gap-8 border-b border-white/10 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          <nav aria-label="Sections" className="sm:col-span-2 lg:col-span-2">
-            <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
-              Sections
-            </p>
-            <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[15px] text-gray-400">
-              <li>
-                <Link href="/" className="hover:text-white hover:underline">
-                  Latest
-                </Link>
-              </li>
-              {CATEGORIES.map((c) => (
-                <li key={c.slug}>
-                  <Link
-                    href={`/category/${c.slug}`}
-                    className="hover:text-white hover:underline"
-                  >
-                    {c.name}
+  return (
+    <>
+      <FooterAdBanner />
+
+      <footer className="bg-[#1e4d43] font-sans text-white">
+        <div className="mx-auto max-w-7xl px-4 py-12">
+          {/* Share toggle */}
+          <div className="mb-8">
+            <ShareToggle variant="light" />
+          </div>
+
+          {/* Main link columns */}
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-6">
+            {/* Logo column */}
+            <div className="lg:col-span-1">
+              <Link
+                href="/"
+                className="inline-block font-sans text-2xl font-extrabold uppercase italic tracking-tight"
+              >
+                {siteConfig.name}
+              </Link>
+              <p className="mt-4 text-sm text-white/70">
+                Baltic news, analysis, and perspectives.
+              </p>
+            </div>
+
+            {/* News */}
+            <nav aria-label="News sections">
+              <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
+                News
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/70">
+                <li>
+                  <Link href="/" className="hover:text-white hover:underline">
+                    Latest
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </nav>
+                {news.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/category/${c.slug}`}
+                      className="hover:text-white hover:underline"
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          <nav aria-label="More">
-            <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
-              More
+            {/* Regions */}
+            <nav aria-label="Regions">
+              <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
+                Regions
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/70">
+                {regions.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/category/${c.slug}`}
+                      className="hover:text-white hover:underline"
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* Topics */}
+            <nav aria-label="Topics">
+              <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
+                Topics
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/70">
+                {topics.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/category/${c.slug}`}
+                      className="hover:text-white hover:underline"
+                    >
+                      {c.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            {/* About */}
+            <nav aria-label="About">
+              <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
+                About
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/70">
+                <li>
+                  <Link href="/about" className="hover:text-white hover:underline">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/advertise" className="hover:text-white hover:underline">
+                    Advertise
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/help" className="hover:text-white hover:underline">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/submit-a-tip" className="hover:text-white hover:underline">
+                    Submit a Tip
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/feed.xml" className="hover:text-white hover:underline">
+                    RSS
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+
+            {/* Legal */}
+            <nav aria-label="Legal">
+              <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
+                Legal
+              </p>
+              <ul className="space-y-2.5 text-[15px] text-white/70">
+                <li>
+                  <Link href="/privacy-policy" className="hover:text-white hover:underline">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms-of-service" className="hover:text-white hover:underline">
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/do-not-sell" className="hover:text-white hover:underline">
+                    Do Not Sell or Share My Personal Information
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/help" className="hover:text-white hover:underline">
+                    Help
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
+
+          {/* Bottom bar */}
+          <div className="mt-12 border-t border-white/15 pt-8 text-sm text-white/60">
+            <p>
+              Part of the Baltic Reporter Network. © {year} {siteConfig.publisher.name}. All
+              rights reserved.
             </p>
-            <ul className="space-y-2.5 text-[15px] text-gray-400">
-              <li>
-                <Link href="/about" className="hover:text-white hover:underline">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="/advertise" className="hover:text-white hover:underline">
-                  Advertise
-                </Link>
-              </li>
-              <li>
-                <Link href="/submit-a-tip" className="hover:text-white hover:underline">
-                  Submit a Tip
-                </Link>
-              </li>
-              <li>
-                <Link href="/help" className="hover:text-white hover:underline">
-                  Help
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <nav aria-label="Subscribe">
-            <p className="mb-4 text-[13px] font-bold uppercase tracking-wider text-white">
-              Subscribe
-            </p>
-            <ul className="space-y-2.5 text-[15px] text-gray-400">
-              <li>
-                <Link href="/newsletters" className="hover:text-white hover:underline">
-                  Newsletters
-                </Link>
-              </li>
-              <li>
-                <Link href="/feed.xml" className="hover:text-white hover:underline">
-                  RSS Feed
-                </Link>
-              </li>
-            </ul>
-          </nav>
+          </div>
         </div>
-
-        {/* Legal links */}
-        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 border-b border-white/10 py-6 text-[14px] text-gray-400">
-          <Link href="/privacy-policy" className="hover:text-white hover:underline">
-            Privacy Policy
-          </Link>
-          <Link href="/terms-of-service" className="hover:text-white hover:underline">
-            Terms of Service
-          </Link>
-          <Link href="/do-not-sell" className="hover:text-white hover:underline">
-            Your California Privacy Rights
-          </Link>
-        </div>
-
-        {/* Social links */}
-        <div className="flex justify-center border-b border-white/10 py-8">
-          <SocialLinks />
-        </div>
-
-        {/* Copyright */}
-        <div className="pt-8 text-center text-xs text-gray-500">
-          <p>
-            © {year} {siteConfig.publisher.name}. All Rights Reserved.
-          </p>
-          <p className="mt-2">
-            {siteConfig.name} may earn a commission for linking to retailers or
-            from products purchased through this site.
-          </p>
-        </div>
-      </div>
-    </footer>
+      </footer>
+    </>
   );
 }

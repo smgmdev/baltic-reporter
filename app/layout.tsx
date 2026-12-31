@@ -24,6 +24,16 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  keywords: [
+    "Baltic Reporter",
+    "Baltic news",
+    "Estonia news",
+    "Latvia news",
+    "Lithuania news",
+    "Baltic politics",
+    "Baltic economy",
+    "world news",
+  ],
   applicationName: siteConfig.name,
   // Installable-PWA hints for iOS Safari: run full-screen ("capable"), use a
   // translucent status bar over our dark header, and label the home-screen icon.
@@ -91,21 +101,22 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const posts = await getAllPosts();
-  const latestPost = posts[0] ? { title: posts[0].title, slug: posts[0].slug } : undefined;
+  const latestPosts = posts.slice(0, 6).map((p) => ({ title: p.title, slug: p.slug }));
 
   return (
     <html lang={siteConfig.lang} className={`${inter.variable} ${playfair.variable}`}>
       <head>
         {/* Site-wide structured data: shipped in the initial HTML for crawlers. */}
         <JsonLd data={[organizationLd(), websiteLd()]} />
-        {/* Analytics loads lazily (below), so just warm DNS rather than opening
-            an early connection that would compete with the LCP image. */}
+        {/* Warm up analytics connections early without competing with LCP. */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
       </head>
       <body className="flex min-h-full flex-col">
         <ScrollToTop />
         <TopLoader />
-        <Header latestPost={latestPost} />
+        <Header latestPosts={latestPosts} />
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6">
           {children}

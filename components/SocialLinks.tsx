@@ -7,9 +7,11 @@ import { siteConfig } from "@/lib/site";
 export function SocialLinks({
   path = "/",
   title = siteConfig.name,
+  variant = "dark",
 }: {
   path?: string;
   title?: string;
+  variant?: "dark" | "light";
 }) {
   const url = `${siteConfig.url}${path}`;
   const u = encodeURIComponent(url);
@@ -61,7 +63,7 @@ export function SocialLinks({
   ];
 
   return (
-    <ul className="flex items-center justify-center gap-3">
+    <ul className="flex items-center justify-center gap-1.5">
       {links.map((l) => (
         <li key={l.name}>
           <a
@@ -70,7 +72,11 @@ export function SocialLinks({
             rel="noopener noreferrer"
             aria-label={`Share on ${l.name}`}
             title={`Share on ${l.name}`}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-gray-400 transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors hover:border-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-white ${
+              variant === "light"
+                ? "border-white/30 text-white/80"
+                : "border-white/20 text-gray-400"
+            }`}
           >
             <svg
               viewBox="0 0 24 24"

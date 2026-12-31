@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { ArticleImage } from "@/components/ArticleImage";
 import { notFound } from "next/navigation";
 import {
@@ -15,7 +14,8 @@ import { siteConfig } from "@/lib/site";
 import { formatDate } from "@/lib/format";
 import { JsonLd } from "@/components/JsonLd";
 import { AdSlot } from "@/components/AdSlot";
-import { SocialLinks } from "@/components/SocialLinks";
+import { ArticleShare } from "@/components/ArticleShare";
+import { TimeAgo } from "@/components/TimeAgo";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { newsArticleLd, breadcrumbLd } from "@/lib/jsonld";
 import { sanitizeArticleHtml, splitArticleBody } from "@/lib/sanitize";
@@ -207,169 +207,181 @@ export default async function ArticlePage({
         ]}
       />
 
-      <div className="mx-auto mt-2 max-w-3xl lg:mt-4">
-        <article id="main-article">
-        {/* Visible breadcrumb — matches the structured data above. */}
-        <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-500">
-          <ol className="flex flex-wrap items-center gap-1">
-            <li>
-              <Link href="/" className="hover:text-gray-900">
-                Home
-              </Link>
-            </li>
-            {category && (
-              <>
-                <li aria-hidden="true">/</li>
+      <div className="mx-auto mt-4 max-w-7xl px-4 lg:mt-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[4rem_minmax(0,720px)] lg:justify-center">
+          {/* Left sticky share rail */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-[calc(var(--header-offset)+1rem)] flex flex-col items-center">
+              <ArticleShare
+                path={`/article/${post.slug}`}
+                title={post.title}
+                vertical
+              />
+            </div>
+          </aside>
+
+          <article id="main-article">
+            {/* Visible breadcrumb — matches the structured data above. */}
+            <nav aria-label="Breadcrumb" className="mb-4 text-sm text-gray-500">
+              <ol className="flex flex-wrap items-center gap-1">
                 <li>
-                  <Link
-                    href={`/category/${category.slug}`}
-                    className="hover:text-gray-900"
-                  >
-                    {category.name}
+                  <Link href="/" className="hover:text-gray-900">
+                    Home
                   </Link>
                 </li>
-              </>
-            )}
-          </ol>
-        </nav>
+                {category && (
+                  <>
+                    <li aria-hidden="true">/</li>
+                    <li>
+                      <Link
+                        href={`/category/${category.slug}`}
+                        className="hover:text-gray-900"
+                      >
+                        {category.name}
+                      </Link>
+                    </li>
+                  </>
+                )}
+              </ol>
+            </nav>
 
-        <header className="mb-6">
-          {category && (
-            <Link
-              href={`/category/${category.slug}`}
-              className="eyebrow hover:underline"
-            >
-              {category.name}
-            </Link>
-          )}
-          <h1 className="headline mt-2 text-4xl sm:text-5xl">{post.title}</h1>
-          <p className="mt-4 font-serif text-xl leading-relaxed text-gray-700">
-            {post.excerpt}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500">
-            {post.author.avatar && (
-              <Image
-                src={post.author.avatar}
-                alt={post.author.name}
-                width={32}
-                height={32}
-                className="mr-1 h-8 w-8 rounded-full object-cover"
-              />
-            )}
-            <span>
-              By{" "}
-              {post.author.url ? (
-                <Link href={post.author.url} className="underline hover:text-gray-900">
-                  {post.author.name}
+            <header className="mb-6">
+              {category && (
+                <Link
+                  href={`/category/${category.slug}`}
+                  className="eyebrow hover:underline"
+                >
+                  {category.name}
                 </Link>
-              ) : (
-                post.author.name
               )}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              Published{" "}
-              <time dateTime={post.publishedAt}>
-                {formatDate(post.publishedAt)}
-              </time>
-            </span>
-            {post.updatedAt !== post.publishedAt && (
-              <>
+              <h1 className="headline mt-2 text-3xl sm:text-4xl lg:text-5xl">
+                {post.title}
+              </h1>
+              <p className="mt-4 font-serif text-xl leading-relaxed text-gray-700">
+                {post.excerpt}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-gray-600">
+                <span className="font-semibold text-gray-900">
+                  By{" "}
+                  {post.author.url ? (
+                    <Link
+                      href={post.author.url}
+                      className="underline hover:text-gray-700"
+                    >
+                      {post.author.name}
+                    </Link>
+                  ) : (
+                    post.author.name
+                  )}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span>
-                  Updated{" "}
-                  <time dateTime={post.updatedAt}>
-                    {formatDate(post.updatedAt)}
+                  <time dateTime={post.publishedAt}>
+                    {new Intl.DateTimeFormat("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                      hour: "numeric",
+                      minute: "2-digit",
+                      timeZone: "UTC",
+                    }).format(new Date(post.publishedAt))}{" "}
+                    UTC
                   </time>
                 </span>
-              </>
-            )}
-            <span aria-hidden="true">·</span>
-            <span>{post.readingMinutes} min read</span>
-          </div>
-        </header>
-
-        <figure className="mb-8">
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-gray-100">
-            <ArticleImage
-              src={post.image}
-              alt={post.imageAlt}
-              fill
-              sizes="(max-width: 768px) 100vw, 768px"
-              className="object-cover"
-              priority
-            />
-          </div>
-          <figcaption className="mt-2 text-xs text-gray-500">
-            {post.imageAlt}
-            {post.imageCredit && (
-              <span className="text-gray-400"> · Source: {post.imageCredit}</span>
-            )}
-          </figcaption>
-        </figure>
-
-        {/* Sanitized at render time (see lib/sanitize) so even a compromised
-            Publish Portal write path can't inject executable HTML. Split
-            roughly in half so the ad slot sits mid-article instead of above
-            the whole body. */}
-        <div
-          className="article-body"
-          dangerouslySetInnerHTML={{ __html: bodyFirstHalf }}
-        />
-
-        <AdSlot id="ad-article-1" />
-
-        {bodySecondHalf && (
-          <div
-            className="article-body"
-            dangerouslySetInnerHTML={{ __html: bodySecondHalf }}
-          />
-        )}
-
-        <div className="mt-10 flex justify-center">
-          <SocialLinks path={`/article/${post.slug}`} title={post.title} />
-        </div>
-
-        <footer className="mt-10 border-t border-gray-200 pt-6">
-          <h2 className="sr-only">Tags</h2>
-          <ul className="flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        </footer>
-
-        </article>
-
-        {/* "Read More" — up to 9 related articles, shown below the article
-            body. Pulled full-bleed so it can be wider than the article text. */}
-        {readMore.length > 0 && (
-          <section
-            aria-labelledby="read-more-heading"
-            className="relative mt-16 w-screen -translate-x-1/2 left-1/2 border-t border-gray-200 bg-white pt-10"
-          >
-            <div className="mx-auto max-w-7xl px-4">
-              <h2
-                id="read-more-heading"
-                className="mb-10 text-center font-serif text-2xl font-normal uppercase tracking-wide"
-              >
-                Read More
-              </h2>
-              <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-                {readMore.map((p) => (
-                  <ReadMoreCard key={p.slug} post={p} />
-                ))}
+                {post.updatedAt !== post.publishedAt && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      Updated <TimeAgo iso={post.updatedAt} />
+                    </span>
+                  </>
+                )}
               </div>
-            </div>
-          </section>
-        )}
 
+              {/* Mobile/tablet share bar */}
+              <div className="mt-4 lg:hidden">
+                <ArticleShare
+                  path={`/article/${post.slug}`}
+                  title={post.title}
+                />
+              </div>
+            </header>
+
+            <figure className="mb-8">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-gray-100">
+                <ArticleImage
+                  src={post.image}
+                  alt={post.imageAlt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 720px"
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <figcaption className="mt-2 text-xs text-gray-500">
+                {post.imageAlt}
+              </figcaption>
+            </figure>
+
+            {/* Sanitized at render time (see lib/sanitize) so even a compromised
+                Publish Portal write path can't inject executable HTML. Split
+                roughly in half so the ad slot sits mid-article instead of above
+                the whole body. */}
+            <div
+              className="article-body"
+              dangerouslySetInnerHTML={{ __html: bodyFirstHalf }}
+            />
+
+            <AdSlot id="ad-article-1" />
+
+            {bodySecondHalf && (
+              <div
+                className="article-body"
+                dangerouslySetInnerHTML={{ __html: bodySecondHalf }}
+              />
+            )}
+
+            <footer className="mt-10 border-t border-gray-200 pt-6">
+              <h2 className="sr-only">Tags</h2>
+              <ul className="flex flex-wrap gap-2">
+                {post.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </footer>
+          </article>
+
+        </div>
       </div>
+
+      {/* "Read More" — up to 9 related articles, shown below the article
+          body. Pulled full-bleed so it can be wider than the article text. */}
+      {readMore.length > 0 && (
+        <section
+          aria-labelledby="read-more-heading"
+          className="relative mt-16 w-screen -translate-x-1/2 left-1/2 border-t border-gray-200 bg-white pt-10"
+        >
+          <div className="mx-auto max-w-7xl px-4">
+            <h2
+              id="read-more-heading"
+              className="mb-10 text-center font-serif text-2xl font-normal uppercase tracking-wide"
+            >
+              Read More
+            </h2>
+            <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {readMore.map((p) => (
+                <ReadMoreCard key={p.slug} post={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }

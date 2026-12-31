@@ -5,7 +5,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Help & Support",
+  title: "Help",
   description: `Find answers to common questions and get support for ${siteConfig.name}.`,
   alternates: { canonical: "/help" },
 };
@@ -18,7 +18,7 @@ const HELP_REASONS = [
 
 export default function HelpPage() {
   return (
-    <StaticPage title="Help & Support">
+    <StaticPage title="Help">
       <p>
         Need a hand? Browse the common questions below or reach our team directly
         using the form at the bottom of this page.

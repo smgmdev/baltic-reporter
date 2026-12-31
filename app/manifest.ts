@@ -21,12 +21,12 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       // "any" → normal launcher/tab icon; "maskable" → fills Android's adaptive
       // (circle/squircle) icon shape without the logo getting clipped.
-      { src: "/icon.svg", sizes: "512x512", type: "image/svg+xml", purpose: "any" },
-      { src: "/icon.svg", sizes: "192x192", type: "image/svg+xml", purpose: "any" },
+      { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
       {
-        src: "/icon.svg",
+        src: "/icon-512.png",
         sizes: "512x512",
-        type: "image/svg+xml",
+        type: "image/png",
         purpose: "maskable",
       },
     ],

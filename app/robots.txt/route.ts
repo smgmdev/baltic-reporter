@@ -34,6 +34,7 @@ Disallow: /search
 
 Sitemap: ${siteConfig.url}/sitemap.xml
 Sitemap: ${siteConfig.url}/news-sitemap.xml
+Host: ${siteConfig.url}
 `;
 
   return new Response(robots, {

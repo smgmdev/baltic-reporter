@@ -1,0 +1,483 @@
+Total existing baltic-reporter posts: 80
+[
+  {
+    "slug": "third-of-latvians-expect-finances-to-improve-in-2027-survey-finds",
+    "title": "Third of Latvians Expect Finances to Improve in 2027, Survey Finds",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/31__of_latvians_expect_their_finances_to_improve_next_year_-_survey/"
+  },
+  {
+    "slug": "baltic-energy-producers-tap-balancing-markets-for-extra-revenue",
+    "title": "Baltic Energy Producers Tap Balancing Markets for Extra Revenue",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/additional_revenue_from_balancing_markets__lessons_from_the_baltics/"
+  },
+  {
+    "slug": "lux-express-keeps-riga-klaipeda-coach-route-running-into-2027",
+    "title": "Lux Express Keeps Riga–Klaipėda Coach Route Running Into 2027",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lux_express_to_continue_services_to_klaipeda_into_the_new_year/"
+  },
+  {
+    "slug": "latvijas-banka-takes-over-consumer-credit-supervision-in-2027",
+    "title": "Latvijas Banka Takes Over Consumer Credit Supervision in 2027",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvijas_banka_will_take_over_the_supervision_of_non-bank_consumer_credit_service_providers_and_the_protection_of_consumer_rights_in_the_financial_area/"
+  },
+  {
+    "slug": "baltic-equipment-renter-storent-buys-majority-stake-in-texas-state-rentals",
+    "title": "Baltic Equipment Renter Storent Buys Majority Stake in Texas State Rentals",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/storent_expands_u_s__presence_with_acquisition_of_texas_state_rentals/"
+  },
+  {
+    "slug": "baltics-face-another-turbulent-year-as-russia-tests-europe",
+    "title": "Baltic States Prepare for a Difficult 2027 as Russia Keeps Pressure on Europe",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/after_a_turbulent_2026__the_baltics_brace_for_another_challenging_year_as_russia_tests_europe_s_resolve/"
+  },
+  {
+    "slug": "latvian-public-media-drops-vienna-philharmonic-new-years-concert-over-russian-conductor",
+    "title": "Latvian Public Media Drops Vienna Philharmonic New Year's Concert Over Russian Conductor",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lsm_will_not_broadcast_vienna_philharmonic_concert_on_new_year_s_day_due_to_conductor_who_has_received_award_from_putin/"
+  },
+  {
+    "slug": "latvia-weather-new-year-cooler-temperatures",
+    "title": "Latvia to See Rainy New Year's Eve Followed by Cooler Start to January",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/after_rainy_new_year_s_eve__it_will_get_a_little_cooler_in_latvia/"
+  },
+  {
+    "slug": "university-of-tartu-tenders-first-phase-of-new-maarjavalja-research-complex",
+    "title": "University of Tartu Tenders First Phase of New Maarjavälja Research Complex",
+    "publishedAt": "2026-12-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/university_of_tartu_invites_tenders_for_the_first_phase_of_the_construction_of_the_new_academic_and_research_building_in_maarjav_lja/"
+  },
+  {
+    "slug": "finnair-adds-palanga-to-baltic-network",
+    "title": "Finnair Adds Palanga as It Expands Baltic Route Network",
+    "publishedAt": "2026-12-24T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/finnair_expands_its_baltic_network_to_six_destinations/"
+  },
+  {
+    "slug": "tallinn-mayor-to-proclaim-christmas-peace-from-town-hall",
+    "title": "Tallinn Mayor to Proclaim Christmas Peace From Town Hall",
+    "publishedAt": "2026-12-24T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/mayor_of_tallinn_to_declare_christmas_peace_on_christmas_eve/"
+  },
+  {
+    "slug": "ukrainian-volunteer-wins-geneva-human-rights-award",
+    "title": "Ukrainian Volunteer Wins Geneva Human Rights Award",
+    "publishedAt": "2026-12-23T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/ukrainian_geneva_human_rights_award_winner_danylo_shcherbakov_runs_an_ngo_without_a_donation_account___do_not_send_money__just_do_good_deeds_/"
+  },
+  {
+    "slug": "estonian-deeptech-startups-revenue-surge",
+    "title": "Estonian DeepTech Startups Report 44% Revenue Growth",
+    "publishedAt": "2026-12-23T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/estonia_s_deeptech_startups_record_44__revenue_growth/"
+  },
+  {
+    "slug": "vilnius-prison-stars-in-netflix-series-the-riot",
+    "title": "Vilnius Prison Stars in Netflix Series The Riot",
+    "publishedAt": "2026-12-23T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/how_vilnius__historic_prison_helped_shape_netflix_s_new_series_the_riot/"
+  },
+  {
+    "slug": "latvia-picks-two-new-members-for-ast-supervisory-board",
+    "title": "Latvia Picks Two New Members for AST Supervisory Board",
+    "publishedAt": "2026-12-23T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/two_new_members_elected_to_the_supervisory_board_of_as__augstsprieguma_t_kls_/"
+  },
+  {
+    "slug": "latvijas-banka-lifts-gdp-forecast-but-warns-of-higher-inflation",
+    "title": "Latvijas Banka Lifts GDP Forecast But Warns of Higher Inflation",
+    "publishedAt": "2026-12-23T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvijas_banka_revises_its_macroeconomic_projections/"
+  },
+  {
+    "slug": "signet-bank-lends-eur-81-million-to-latvian-dairy-and-grain-producers",
+    "title": "Signet Bank Lends EUR 8.1 Million to Latvian Dairy and Grain Producers",
+    "publishedAt": "2026-12-23T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/signet_bank_provides_eur_8_1_million_in_financing_to_support_the_growth_of_latvian__agricultural_companies_l__pl__a_piens_and_agrofirma_lobe/"
+  },
+  {
+    "slug": "lithuania-switches-to-distance-based-road-tolling-from-january",
+    "title": "Lithuania Switches to Distance-Based Road Tolling From January",
+    "publishedAt": "2026-12-18T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lithuania_to_launch_distance-based_road_tolling_system_for_transport_operators_on_1_january_2027/"
+  },
+  {
+    "slug": "luminor-backs-latvian-dairy-farm-with-483000-euro-loan",
+    "title": "Luminor Backs Latvian Dairy Farm With EUR 483,000 Loan",
+    "publishedAt": "2026-12-18T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/luminor_grants_483_000_euro_in_financing_to_t_jsmui_a_farm_to_modernise_its_infrastructure/"
+  },
+  {
+    "slug": "latvijas-banka-sets-financial-supervision-priorities-for-2027",
+    "title": "Latvijas Banka Sets Financial Supervision Priorities for 2027",
+    "publishedAt": "2026-12-18T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvia_s_financial_market_supervisory_priorities_have_been_approved/"
+  },
+  {
+    "slug": "temu-partners-with-lithuania-post-to-streamline-baltic-e-commerce-deliveries",
+    "title": "Temu Partners With Lithuania Post to Streamline Baltic E-Commerce Deliveries",
+    "publishedAt": "2026-12-18T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/temu_and_lithuania_post_sign_mou_to_strengthen_logistics_cooperation_across_baltics/"
+  },
+  {
+    "slug": "baltic-sea-nations-urge-russia-to-halt-hostile-maritime-activities",
+    "title": "Baltic Sea Nations Urge Russia to Halt Hostile Maritime Activities",
+    "publishedAt": "2026-12-17T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/baltic_sea_states_compile_damage_caused_by_russian_hybrid_attacks/"
+  },
+  {
+    "slug": "eu-top-court-upholds-sanctions-against-petr-aven-and-mikhail-fridman",
+    "title": "EU Top Court Upholds Sanctions Against Petr Aven and Mikhail Fridman",
+    "publishedAt": "2026-12-17T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/eu_court_of_justice_confirms_validity_of_restrictive_measures_imposed_on_aven_and_fridman_in_2022/"
+  },
+  {
+    "slug": "klaipeda-port-plugs-ferries-into-shore-power-ahead-of-eu-deadline",
+    "title": "Klaipėda Port Plugs Ferries Into Shore Power Ahead of EU Deadline",
+    "publishedAt": "2026-12-17T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/investing_today_for_tomorrow__klaip_da_port_is_electrifying_its_quays/"
+  },
+  {
+    "slug": "meps-demand-fivb-bar-russian-volleyball-teams-from-international-play",
+    "title": "MEPs Demand FIVB Bar Russian Volleyball Teams From International Play",
+    "publishedAt": "2026-12-17T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/45_meps_call_for_russian_volleyball_players_to_be_barred_from_international_competitions/"
+  },
+  {
+    "slug": "tallink-adjusts-ferries-for-pitbull-concert-in-tallinn",
+    "title": "Tallink Adjusts Ferries for Pitbull Concert in Tallinn",
+    "publishedAt": "2026-12-17T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/tallink_to_adjust_vessel_schedules_next_summer_for_pitbull_s_concert_in_tallinn/"
+  },
+  {
+    "slug": "investment-app-xtb-plans-vilnius-hub-as-baltic-launchpad",
+    "title": "Investment App XTB Plans Vilnius Hub as Baltic Launchpad",
+    "publishedAt": "2026-12-17T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/european_investment_app_xtb_to_open_vilnius_hub_to_onboard_eu_investors_and_enter_the_baltic_market/"
+  },
+  {
+    "slug": "lithuania-pledges-50000-euros-to-help-serbia-after-factory-blasts",
+    "title": "Lithuania Pledges EUR 50,000 to Help Serbia After Factory Blasts",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lithuania_to_provide_eur_50_000_in_aid_to_serbia_after_factory_explosions/"
+  },
+  {
+    "slug": "lithuania-invests-eur-130-million-in-national-ai-factory-in-vilnius",
+    "title": "Lithuania Invests EUR 130 Million in National AI Factory in Vilnius",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lithuania_signs_eur_130_mln_deal_to_build_ai_factory_in_vilnius/"
+  },
+  {
+    "slug": "baltic-states-push-for-eu-budget-support",
+    "title": "Baltic States Unite to Press EU Budget Priorities",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/baltic_states_jointly_calling_for_support_for_eastern_flank__rail_baltica_and_farmers_in_eu_budget_negotiations/"
+  },
+  {
+    "slug": "riga-ends-free-public-transport-for-russian-and-belarusian-pensioners",
+    "title": "Riga Ends Free Public Transport for Russian and Belarusian Pensioners",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/pensioners_from_russia_and_belarus_will_no_longer_be_able_to_ride_riga_s_public_transportation_for_free/"
+  },
+  {
+    "slug": "finnish-national-detained-in-tallinn-on-migrant-smuggling-suspicion",
+    "title": "Finnish National Detained in Tallinn on Migrant-Smuggling Suspicion",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/finnish_citizen_suspected_of_migrant_smuggling_remanded_in_custody/"
+  },
+  {
+    "slug": "krs-chief-warns-lithuanian-startups-against-growth-at-any-cost",
+    "title": "KRS Chief Warns Lithuanian Startups Against Growth at Any Cost",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/krs_ceo_paulius_grigas___we_teach_start-ups_how_to_become_unicorns__but_who_teaches_them_how_not_to_become_pigs__/"
+  },
+  {
+    "slug": "latvia-launches-largest-social-christmas-tree-project",
+    "title": "Latvia Launches Largest Social Christmas Tree Project",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvia_launches_its_largest_social_christmas_tree_initiative___the_international_project__mandarine_land_2026_/"
+  },
+  {
+    "slug": "inese-galante-christmas-concerts-sell-out-in-riga",
+    "title": "Inese Galante Christmas Concerts Sell Out in Riga",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/inese_galante_s_christmas_prelude_concert_series_draws_full_houses_and_brings_a_festive_atmosphere_to_riga/"
+  },
+  {
+    "slug": "finnair-to-fly-palanga-helsinki-route-from-april-2027",
+    "title": "Finnair to Fly Palanga-Helsinki Route From April 2027",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/finnair_to_launch_direct_flights_between_palanga_and_helsinki_in_april_2027/"
+  },
+  {
+    "slug": "four-accused-of-evading-sanctions-with-nearly-1m-euros-in-horse-exports",
+    "title": "Four Accused of Evading Sanctions With Nearly EUR 1 Million in Horse Exports",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/four_people_charged_with_violating_sanctions_by_exporting_horses_to_russia_worth_nearly_eur_1_million/"
+  },
+  {
+    "slug": "klaipeda-port-overhauls-charges-with-green-ship-discounts",
+    "title": "Klaipėda Port Overhauls Charges With Green Ship Discounts",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/klaip_da_port_to_introduce_new_infrastructure_charges_and_discounts_for_greener_ships_in_2027/"
+  },
+  {
+    "slug": "estonia-drops-apartment-accessibility-rule",
+    "title": "Estonia to Drop Apartment Accessibility Rule That Would Have Raised Prices",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/ministry_to_scrap_requirement_set_to_significantly_hike_apartment_prices/"
+  },
+  {
+    "slug": "latvian-mobile-operators-register-as-deferred-payment-providers",
+    "title": "Latvian Mobile Operators Register as Deferred Payment Providers",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/sia_tele2__sia_bite_latvija__and_latvijas_mobilais_telefons_sia_have_been_registered_as_deferred_payment_service_providers/"
+  },
+  {
+    "slug": "latvian-pm-says-telia-ties-damaged-by-share-buyout-plan",
+    "title": "Latvian PM Says Telia Ties Damaged by Share Buyout Plan",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/relations_with_telia_have_been_undermined_-_kulbergs/"
+  },
+  {
+    "slug": "signet-baltic-bond-fund-opens-to-lithuanian-and-estonian-investors",
+    "title": "Signet Baltic Bond Fund Opens to Lithuanian and Estonian Investors",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/signet_baltic_bond_fund_expands_availability_to_investors_in_lithuania_and_estonia/"
+  },
+  {
+    "slug": "estonian-prime-minister-heads-to-brussels-for-european-council-summit",
+    "title": "Estonian Prime Minister Heads to Brussels for European Council Summit",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/prime_minister_michal_heads_to_brussels_for_european_council/"
+  },
+  {
+    "slug": "latvian-security-guard-jailed-for-spying-for-russia",
+    "title": "Latvian Security Guard Jailed for Spying for Russia",
+    "publishedAt": "2026-12-16T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/security_guard_sentenced_to_nearly_9_years_in_prison_for_gathering_intelligence_for_russia/"
+  },
+  {
+    "slug": "latvia-opens-first-longevity-clinic-in-jurmala",
+    "title": "Latvia Opens First Longevity Clinic in Jūrmala",
+    "publishedAt": "2026-12-15T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvia_s_first_longevity_medicine_clinic__resau__opens_in_j_rmala/"
+  },
+  {
+    "slug": "lithuanian-bag-maker-bagfactory-wins-second-ecovadis-bronze",
+    "title": "Lithuanian Bag Maker Bagfactory Wins Second EcoVadis Bronze",
+    "publishedAt": "2026-12-15T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lithuanian_bag_manufacturer_earns_international_sustainability_recognition/"
+  },
+  {
+    "slug": "verston-group-raises-143-million-euros-for-expansion",
+    "title": "Verston Group Raises EUR 14.3 Million for Expansion",
+    "publishedAt": "2026-12-15T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/verston_group_raises_eur_14_3_million_for_international_expansion_and_broadens_its_shareholder_base/"
+  },
+  {
+    "slug": "tallink-hotel-furniture-gets-second-life-across-estonia",
+    "title": "Tallink Hotel Furniture Gets Second Life Across Estonia",
+    "publishedAt": "2026-12-15T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/furniture_and_textiles_from_tallink_hotel_find_a_new_life_in_schools__children_s_homes_and_theatre/"
+  },
+  {
+    "slug": "nordic-baltic-interior-ministers-meet-in-tallinn-on-hybrid-threats",
+    "title": "Nordic-Baltic Interior Ministers Meet in Tallinn on Hybrid Threats",
+    "publishedAt": "2026-12-14T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/tallinn_hosts_meeting_of_nordic-baltic_interior_ministers/"
+  },
+  {
+    "slug": "estonian-architects-win-riga-airport-business-park-design-contest",
+    "title": "Estonian Architects Win Riga Airport Business Park Design Contest",
+    "publishedAt": "2026-12-14T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/estonian_architects_win_sirin_park_airport_design_competition_in_latvia/"
+  },
+  {
+    "slug": "eu-ministers-back-new-sanctions-aimed-at-russian-sports",
+    "title": "EU Ministers Back New Sanctions Aimed at Russian Sports",
+    "publishedAt": "2026-12-14T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/eu_foreign_ministers_approve_sanctions_targeting_russian_athletes/"
+  },
+  {
+    "slug": "latvian-pm-rejects-claims-of-political-meddling-at-lmt",
+    "title": "Latvian PM Rejects Claims of Political Meddling at LMT",
+    "publishedAt": "2026-12-14T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/kulbergs_denies_political_interference_in_lmt_s_operations/"
+  },
+  {
+    "slug": "estonian-defence-tech-sector-nears-700-million-euros-in-revenue",
+    "title": "Estonian Defence Tech Sector Nears EUR 700 Million in Revenue",
+    "publishedAt": "2026-12-14T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/estonia_s_defence_tech_sector_expected_to_reach__700_million_in_annual_revenue/"
+  },
+  {
+    "slug": "estonian-police-warn-of-mobile-operator-impersonation-scams",
+    "title": "Estonian Police Warn of Mobile Operator Impersonation Scams",
+    "publishedAt": "2026-12-11T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/warning__scammers_making_fraudulent_calls_posing_as_mobile_operators/"
+  },
+  {
+    "slug": "romanian-citizen-accused-of-48-million-euro-tax-fraud-in-lithuania",
+    "title": "Romanian Citizen Accused of EUR 4.8 Million Tax Fraud in Lithuania",
+    "publishedAt": "2026-12-11T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/romanian_citizen_suspected_of_evading_eur_4_8_mln_in_lithuanian_taxes/"
+  },
+  {
+    "slug": "eu-enlargement-chief-says-unity-is-europes-best-defense-against-war",
+    "title": "EU Enlargement Chief Says Unity Is Europe's Best Defense Against War",
+    "publishedAt": "2026-12-11T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/european_commissioner__eu_unity_and_enlargement_key_to_preventing_future_wars/"
+  },
+  {
+    "slug": "latvian-drug-maker-grindeks-deepens-ties-with-un-health-agencies",
+    "title": "Latvian Drug Maker Grindeks Deepens Ties With UN Health Agencies",
+    "publishedAt": "2026-12-11T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/jsc_grindeks_strengthens_cooperation_with_un_agencies_to_improve_access_to_healthcare/"
+  },
+  {
+    "slug": "virsi-completes-makeover-of-17-former-astarte-service-stations",
+    "title": "Virši Completes Makeover of 17 Former Astarte Service Stations",
+    "publishedAt": "2026-12-11T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/vir_i_completes_the_modernisation_of_17_former_astarte_service_stations/"
+  },
+  {
+    "slug": "lithuania-awards-33-million-euro-contract-to-modernise-navy-vessel",
+    "title": "Lithuania Awards EUR 33 Million Contract to Modernise Navy Vessel",
+    "publishedAt": "2026-12-10T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/lithuania_signs_eur_33_mln_contract_to_modernise_m55_mine_countermeasures_vessel/"
+  },
+  {
+    "slug": "latvian-minister-sees-shift-in-belarus-border-policy",
+    "title": "Latvian Minister Sees Shift in Belarus Border Policy",
+    "publishedAt": "2026-12-10T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/fm_sees_changes_in_belarus__behavior_that_may_indicate_a_possible_desire_to_improve_relations/"
+  },
+  {
+    "slug": "baltic-public-trusts-scientists-most-on-offshore-wind",
+    "title": "Baltic Public Trusts Scientists Most on Offshore Wind",
+    "publishedAt": "2026-12-10T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/offshore_wind_parks_in_the_baltics__highest_trust_in_scientists__greatest_concerns_over_the_marine_environment/"
+  },
+  {
+    "slug": "nato-diana-brings-air-defence-developers-to-estonia",
+    "title": "NATO Defence Accelerator Welcomes International Firms to Estonia",
+    "publishedAt": "2026-12-10T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/nato_brings_air_defence_technology_developers_from_seven_countries_to_estonia/"
+  },
+  {
+    "slug": "baltic-family-businesses-top-500-earn-nearly-28-billion-euros",
+    "title": "Baltic Family Businesses Top 500 Earn Nearly EUR 28 Billion",
+    "publishedAt": "2026-12-10T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/baltic_s_500_largest_family_businesses_generate_nearly_eur_28_billion_in_combined_revenue/"
+  },
+  {
+    "slug": "taiwan-does-not-rule-out-closing-lithuania-office-amid-name-dispute",
+    "title": "Taiwan Does Not Rule Out Closing Lithuania Office Amid Name Dispute",
+    "publishedAt": "2026-12-10T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/taiwanese_representative_office_head_says_taiwan_does_not_rule_out_leaving_lithuania_if_ties_turn_toxic_-_bns_interview/"
+  },
+  {
+    "slug": "latvia-backs-moldovas-eu-path-ahead-of-2028-presidency",
+    "title": "Latvia Backs Moldova's EU Path Ahead of 2028 Presidency",
+    "publishedAt": "2026-12-09T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvia_fully_supports_moldova_s_progress_toward_eu/"
+  },
+  {
+    "slug": "stiga-rm-builds-employee-apartments-in-kuldiga",
+    "title": "Stiga RM Builds Employee Apartments in Kuldīga",
+    "publishedAt": "2026-12-09T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/stiga_rm_invests_eur_5_5_million_in_a_new_apartment_building_for_employees_in_kuld_ga/"
+  },
+  {
+    "slug": "us-baltics-deepen-counter-drone-cooperation",
+    "title": "United States and Baltic States Step Up Counter-Drone Cooperation",
+    "publishedAt": "2026-12-09T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/u_s__and_baltic_states_strengthening_cooperation_in_field_of_counter-drone_systems/"
+  },
+  {
+    "slug": "from-accidental-start-to-global-aviation-career-in-60-countries",
+    "title": "From Accidental Start to Global Aviation Career in 60 Countries",
+    "publishedAt": "2026-12-09T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/from_vilnius_to_dubai__60_countries_and_a_14-year_career_in_aviation_that_started_by_chance/"
+  },
+  {
+    "slug": "november-market-turmoil-data-center-votes-nvidia-drama-and-a-record-ai-ipo",
+    "title": "November Market Turmoil: Data-Center Votes, Nvidia Drama and a Record AI IPO",
+    "publishedAt": "2026-12-09T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/november_in_financial_markets__voters_push_back_against_data_centers__eleven_days_without_nvidia_s_ceo__and_anthropic_s_historic_ipo/"
+  },
+  {
+    "slug": "riga-investment-chief-says-latvia-must-market-itself-more-boldly",
+    "title": "Riga Investment Chief Says Latvia Must Market Itself More Boldly",
+    "publishedAt": "2026-12-08T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/rita_director_fredis_bikovs___latvia_makes_good_products_but_needs_to_sell_itself_better_/"
+  },
+  {
+    "slug": "grindeks-buys-advanced-drug-testing-system-in-riga",
+    "title": "Grindeks Buys Advanced Drug-Testing System in Riga",
+    "publishedAt": "2026-12-08T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/jsc_grindeks_invests_300_000_euros_in_pharmaceutical_development_infrastructure/"
+  },
+  {
+    "slug": "latvijas-banka-releases-anna-brigadere-collector-coin",
+    "title": "Latvijas Banka Releases Anna Brigadere Collector Coin",
+    "publishedAt": "2026-12-08T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvijas_banka_is_issuing_a_collector_coin__maija_and_paija_/"
+  },
+  {
+    "slug": "kinetics-opens-european-gel-polish-factory-in-adazi",
+    "title": "Kinetics Opens European Gel-Polish Factory in Ādaži",
+    "publishedAt": "2026-12-07T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/kinetics_opens_new_cosmetics_factory_in__da_i_with_a_eur_7_million_investment/"
+  },
+  {
+    "slug": "latvian-engineers-to-convert-vietnamese-locomotive-to-hydrogen",
+    "title": "Latvian Engineers to Convert Vietnamese Locomotive to Hydrogen",
+    "publishedAt": "2026-12-04T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/latvian_rail_know-how_goes_global__latvian-built_kit_to_convert_a_vietnam_railways_freight_locomotive_to_100__hydrogen/"
+  },
+  {
+    "slug": "baltic-business-leaders-warn-airbaltic-future-is-regional-issue",
+    "title": "Baltic Business Leaders Say airBaltic's Future Concerns the Whole Region",
+    "publishedAt": "2026-12-04T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/airbaltic_s_future_is_not_solely_latvia_s_concern_-_baltic_business_leaders/"
+  },
+  {
+    "slug": "eu-prosecutors-investigate-58-million-euro-fuel-tax-fraud",
+    "title": "EU Prosecutors Investigate EUR 58 Million Fuel-Tax Fraud",
+    "publishedAt": "2026-12-04T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/eu_prosecutors_probe_fuel_tax_fraud_in_four_countries__including_lithuania_and_latvia/"
+  },
+  {
+    "slug": "estonian-electronics-sector-hits-output-record",
+    "title": "Estonian Electronics Industry Hits Five-Year Output High",
+    "publishedAt": "2026-12-03T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/estonian_electronics_output_reaches_record_levels__but_supply_chain_challenges_persist/"
+  },
+  {
+    "slug": "vilnius-forum-calls-for-faster-patient-access-to-medical-innovation",
+    "title": "Vilnius Forum Calls for Faster Patient Access to Medical Innovation",
+    "publishedAt": "2026-11-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/vilnius_health_innovation_forum_explored_how_to_bring_medical_advances_to_patients_faster/"
+  },
+  {
+    "slug": "vilnius-based-europino-offers-one-stop-philippine-remote-staffing-for-europe",
+    "title": "Vilnius-Based Europino Offers One-Stop Philippine Remote Staffing for Europe",
+    "publishedAt": "2026-11-30T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/vilnius-based_europino_brings_recruitment__employment_and_hr_for_philippine_talent_under_one_partner/"
+  },
+  {
+    "slug": "ignitis-and-emsys-vpp-launch-baltic-virtual-power-plant-for-grid-balancing",
+    "title": "Ignitis and emsys VPP Launch Baltic Virtual Power Plant for Grid Balancing",
+    "publishedAt": "2026-11-19T06:00:00.000Z",
+    "sourceUrl": "https://www.baltictimes.com/virtual_power_plant_for_the_baltic_balancing_energy_market_officially__launched/"
+  }
+]

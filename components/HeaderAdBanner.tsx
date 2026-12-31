@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AdBadge } from "./AdBadge";
 
 const BAIUM_URL = process.env.NEXT_PUBLIC_BAIUM_URL || "https://baium.net";
@@ -13,6 +13,7 @@ type ActiveAd = {
   targetUrl: string;
   clickUrl: string;
   viewUrl: string;
+  countdownSeconds?: number;
 };
 
 let cachedAds: Promise<ActiveAd[]> | null = null;
@@ -28,17 +29,46 @@ const isVideo = (url: string) => /\.(mp4|webm|mov)(\?|$)/i.test(url);
 /** Full-width billboard ad that sits above the masthead. */
 export function HeaderAdBanner() {
   const [ad, setAd] = useState<ActiveAd | null>(null);
+  const [countdown, setCountdown] = useState<number | null>(null);
+  const [totalSeconds, setTotalSeconds] = useState<number>(8);
+
+  const loadAd = useCallback(async () => {
+    const ads = await fetchActiveAds();
+    if (ads.length === 0) {
+      setAd(null);
+      return;
+    }
+    const next = ads[0];
+    setAd(next);
+    const nextSeconds = next.countdownSeconds ?? 8;
+    setCountdown(nextSeconds);
+    setTotalSeconds(nextSeconds);
+  }, []);
 
   useEffect(() => {
-    let cancelled = false;
-    fetchActiveAds().then((ads) => {
-      if (cancelled || ads.length === 0) return;
-      setAd(ads[0]);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+    loadAd();
+  }, [loadAd]);
+
+  // Smooth countdown: update 20×/second and rotate when it hits zero.
+  useEffect(() => {
+    if (countdown === null || countdown <= 0) return;
+
+    const intervalMs = 50;
+    const t = setInterval(() => {
+      setCountdown((c) => {
+        if (c === null || c <= 0) return c;
+        return Math.max(0, c - intervalMs / 1000);
+      });
+    }, intervalMs);
+
+    return () => clearInterval(t);
+  }, [countdown === null ? null : countdown > 0]);
+
+  useEffect(() => {
+    if (countdown === 0) {
+      loadAd();
+    }
+  }, [countdown, loadAd]);
 
   if (!ad) return null;
 
@@ -69,6 +99,26 @@ export function HeaderAdBanner() {
               alt={ad.imageAlt || "Advertisement"}
               style={{ width: "100%", height: "100%", objectFit: "cover" }}
             />
+          )}
+          {countdown !== null && countdown > 0 && totalSeconds > 0 && (
+            <span className="absolute left-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 shadow-md">
+              <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="14" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="3" />
+                <circle
+                  cx="16"
+                  cy="16"
+                  r="14"
+                  fill="none"
+                  stroke="#f97316"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeDasharray={`${((totalSeconds - countdown) / totalSeconds) * 87.9645943005142} 87.9645943005142`}
+                />
+              </svg>
+              <span className="relative z-10 text-[10px] font-bold text-white">
+                {Math.ceil(countdown)}s
+              </span>
+            </span>
           )}
           <AdBadge />
         </a>

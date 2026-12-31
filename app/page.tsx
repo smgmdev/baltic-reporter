@@ -1,436 +1,472 @@
 import Link from "next/link";
 import { ArticleImage } from "@/components/ArticleImage";
 import { AdSlot } from "@/components/AdSlot";
-import { getAllPosts, getCategory } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
 import type { Post } from "@/lib/posts";
 import { JsonLd } from "@/components/JsonLd";
-import { LedeCarousel } from "@/components/LedeCarousel";
 import { collectionPageLd } from "@/lib/jsonld";
 import { TimeAgo } from "@/components/TimeAgo";
-
-/** Pick the most common category among a group of posts; returns null if no
- *  clear category (e.g. empty list or all uncategorised). */
-function dominantCategory(posts: Post[]): { slug: string; name: string } | null {
-  if (posts.length === 0) return null;
-  const counts = new Map<string, { slug: string; name: string; count: number }>();
-  for (const post of posts) {
-    const cat = getCategory(post.category);
-    if (!cat) continue;
-    const existing = counts.get(cat.slug);
-    if (existing) {
-      existing.count += 1;
-    } else {
-      counts.set(cat.slug, { slug: cat.slug, name: cat.name, count: 1 });
-    }
-  }
-  let best: { slug: string; name: string; count: number } | null = null;
-  for (const entry of counts.values()) {
-    if (!best || entry.count > best.count) best = entry;
-  }
-  return best ? { slug: best.slug, name: best.name } : null;
-}
 
 // Revalidate the homepage every minute so Publish Portal articles surface fast.
 export const revalidate = 60;
 
-/**
- * Full-bleed editorial hero: black background, white serif headline and
- * dek on the left, large feature image on the right — matching the
- * provided New Yorker-style hero reference.
- */
-function HeroStory({ post }: { post: Post }) {
+/** Large HuffPost-style headline link. */
+function HeadlineLink({
+  post,
+  size = "large",
+  color = "black",
+}: {
+  post: Post;
+  size?: "large" | "medium" | "small";
+  color?: "black" | "blue" | "red" | "teal";
+}) {
   const href = `/article/${post.slug}`;
-  const category = getCategory(post.category);
+  const colorClasses = {
+    black: "text-black hover:text-black/80",
+    blue: "text-[#1a56db] hover:text-[#1a56db]/80",
+    red: "text-[#c41e3a] hover:text-[#c41e3a]/80",
+    teal: "text-[#1e4d43] hover:text-[#1e4d43]/80",
+  };
+  const sizeClasses = {
+    large: "text-4xl font-extrabold uppercase italic leading-[0.95] sm:text-5xl lg:text-6xl",
+    medium: "text-2xl font-extrabold uppercase italic leading-[1] sm:text-3xl lg:text-4xl",
+    small: "text-base font-bold leading-snug",
+  };
+
   return (
-    <article className="relative grid min-h-[60vh] lg:grid-cols-2">
+    <h2 className={`${sizeClasses[size]} ${colorClasses[color]}`}>
+      <Link href={href}>{post.title}</Link>
+    </h2>
+  );
+}
+
+/** Thumbnail + headline item for the right sidebar. */
+function SidebarStory({ post, tag }: { post: Post; tag?: string }) {
+  const href = `/article/${post.slug}`;
+  return (
+    <article className="group flex gap-3 border-b border-gray-200 py-4 last:border-0">
       <Link
         href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="absolute inset-0 z-0"
-      />
-      {/* Text column */}
-      <div className="relative z-10 flex flex-col justify-center bg-black px-6 py-12 text-white lg:px-16 lg:py-16">
-        {category && (
-          <Link
-            href={`/category/${category.slug}`}
-            className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-white/70 hover:text-white"
-          >
-            {category.name}
-          </Link>
-        )}
-        <h2 className="mt-4 font-serif text-3xl font-normal uppercase leading-[1.05] tracking-wide sm:text-4xl lg:text-[2.85rem]">
-          <Link href={href} className="hover:text-white/80">
-            {post.title}
-          </Link>
-        </h2>
-        <p className="mt-5 font-serif text-base leading-relaxed text-white/80 sm:text-lg">
-          {post.excerpt}{" "}
-          <span className="text-white/60">
-            By{" "}
-            <Link
-              href={`/author/${post.author.slug}`}
-              className="font-semibold text-white hover:underline"
-            >
-              {post.author.name}
-            </Link>
-            {" "}· <TimeAgo iso={post.publishedAt} />
+        aria-label={post.title}
+        className="relative block aspect-square w-20 shrink-0 overflow-hidden bg-gray-100"
+      >
+        <ArticleImage
+          src={post.image}
+          alt={post.imageAlt}
+          fill
+          sizes="80px"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </Link>
+      <div className="flex flex-col">
+        {tag && (
+          <span className="mb-1 w-fit bg-[#1e4d43] px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
+            {tag}
           </span>
-        </p>
+        )}
+        <h3 className="text-sm font-bold leading-snug text-black hover:underline">
+          <Link href={href}>{post.title}</Link>
+        </h3>
       </div>
+    </article>
+  );
+}
 
-      {/* Image column */}
+/** HuffPost-style top section: large lead story + two sub-headlines + image,
+ *  with a right-hand sidebar of thumbnail stories. */
+function TopSection({ posts }: { posts: Post[] }) {
+  const lead = posts[0];
+  const secondary = posts[1];
+  const tertiary = posts[2];
+  const sidebar = posts.slice(3, 9);
+
+  if (!lead) return null;
+
+  const leadHref = `/article/${lead.slug}`;
+
+  return (
+    <section className="relative -mt-6 w-screen -translate-x-1/2 left-1/2 bg-white py-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 lg:grid-cols-[1fr_340px]">
+        {/* Main column */}
+        <div className="flex flex-col gap-5">
+          <HeadlineLink post={lead} size="large" color="black" />
+
+          {secondary && <HeadlineLink post={secondary} size="medium" color="blue" />}
+
+          {tertiary && <HeadlineLink post={tertiary} size="medium" color="red" />}
+
+          <Link
+            href={leadHref}
+            aria-label={lead.title}
+            className="relative block aspect-[16/9] w-full overflow-hidden bg-gray-100"
+          >
+            <ArticleImage
+              src={lead.image}
+              alt={lead.imageAlt}
+              fill
+              sizes="(max-width: 1024px) 100vw, 65vw"
+              className="object-cover"
+              priority
+            />
+          </Link>
+
+          <div>
+            <h2 className="font-sans text-2xl font-extrabold uppercase italic tracking-tight text-black sm:text-3xl">
+              Latest Updates...
+            </h2>
+          </div>
+        </div>
+
+        {/* Right sidebar */}
+        <aside className="border-l border-gray-200 pl-0 lg:pl-8">
+          <h2 className="mb-2 font-sans text-lg font-extrabold uppercase tracking-tight text-black">
+            Trending Now
+          </h2>
+          <div className="divide-y divide-gray-200">
+            {sidebar.map((post, i) => (
+              <SidebarStory
+                key={post.slug}
+                post={post}
+                tag={i === 0 ? "Top Story" : i === 2 ? "Must Read" : undefined}
+              />
+            ))}
+          </div>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+/** Horizontal highlight card for the Latest News section. */
+function HorizontalCard({ post }: { post: Post }) {
+  const href = `/article/${post.slug}`;
+  return (
+    <article className="group flex flex-col gap-4 sm:flex-row">
       <Link
         href={href}
         aria-label={post.title}
-        className="relative z-10 block min-h-[40vh] bg-gray-900 lg:min-h-full"
+        className="relative block aspect-[16/10] w-full shrink-0 overflow-hidden bg-gray-100 sm:w-2/5"
       >
         <ArticleImage
           src={post.image}
           alt={post.imageAlt}
           fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
-          priority
+          sizes="(max-width: 640px) 100vw, 30vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
-    </article>
-  );
-}
-
-const STRETCH =
-  "relative after:absolute after:inset-0 after:content-['']";
-
-/** Card for the "Today's Mix" grid: image, headline, dek, byline. */
-function MixCard({ post }: { post: Post }) {
-  const href = `/article/${post.slug}`;
-  return (
-    <article className="group relative">
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="absolute inset-0 z-0"
-      />
-      <Link
-        href={href}
-        aria-label={post.title}
-        className="relative z-10 block aspect-[16/10] w-full bg-gray-100"
-      >
-        <ArticleImage
-          src={post.image}
-          alt={post.imageAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, 25vw"
-          className="object-cover"
-        />
-      </Link>
-      <h3 className="relative z-10 mt-4 font-serif text-xl font-normal leading-snug">
-        <Link
-          href={href}
-          className={`${STRETCH} group-hover:text-[var(--color-accent)]`}
-        >
-          {post.title}
-        </Link>
-      </h3>
-      <p className="relative z-10 mt-2 font-serif text-sm leading-relaxed text-gray-600">
-        {post.excerpt}
-      </p>
-      <p className="relative z-10 mt-3 font-sans text-xs font-semibold text-[var(--color-ink)]">
-        By{" "}
-        <Link
-          href={`/author/${post.author.slug}`}
-          className="hover:underline"
-        >
-          {post.author.name}
-        </Link>
-      </p>
-    </article>
-  );
-}
-
-/**
- * "The Lede" feature block: white background, centered serif text on the
- * left, large image on the right — matching the provided reference.
- */
-function LedeStory({ post }: { post: Post }) {
-  const href = `/article/${post.slug}`;
-  const category = getCategory(post.category);
-  return (
-    <article className="relative grid min-h-[55vh] lg:grid-cols-2">
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="absolute inset-0 z-0"
-      />
-      {/* Text column */}
-      <div className="relative z-10 flex flex-col items-center justify-center bg-white px-6 py-12 text-center lg:px-16 lg:py-16">
-        <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-accent)]">
-          {category ? category.name : "The Lede"}
-        </span>
-        <h2 className="mt-4 max-w-lg font-serif text-3xl font-normal uppercase leading-[1.05] tracking-wide sm:text-4xl lg:text-[2.5rem]">
+      <div className="flex flex-col justify-center">
+        <h3 className="font-sans text-xl font-bold leading-snug text-black sm:text-2xl">
           <Link href={href} className="hover:text-[var(--color-accent)]">
             {post.title}
           </Link>
-        </h2>
-        <p className="mt-5 max-w-md font-serif text-base leading-relaxed text-gray-700 sm:text-lg">
-          {post.excerpt}
-        </p>
-        <p className="mt-4 font-sans text-sm font-semibold text-[var(--color-ink)]">
-          By{" "}
-          <Link
-            href={`/author/${post.author.slug}`}
-            className="hover:underline"
-          >
-            {post.author.name}
-          </Link>
+        </h3>
+        <p className="mt-2 font-sans text-xs font-semibold text-gray-500">
+          <TimeAgo iso={post.publishedAt} />
         </p>
       </div>
-
-      {/* Image column */}
-      <Link
-        href={href}
-        aria-label={post.title}
-        className="relative z-10 block min-h-[40vh] bg-gray-100 lg:min-h-full"
-      >
-        <ArticleImage
-          src={post.image}
-          alt={post.imageAlt}
-          fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
-        />
-      </Link>
     </article>
   );
 }
 
-/**
- * "Profiles" feature block: black background, centered white serif text on
- * the left, large image on the right — matching the provided reference.
- */
-function ProfileFeature({ post }: { post: Post }) {
+/** Standard image-above-title card for the Latest News grid. */
+function NewsCard({ post }: { post: Post }) {
   const href = `/article/${post.slug}`;
-  const category = getCategory(post.category);
   return (
-    <article className="relative grid min-h-[55vh] lg:grid-cols-2">
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="absolute inset-0 z-0"
-      />
-      {/* Text column */}
-      <div className="relative z-10 flex flex-col items-center justify-center bg-black px-6 py-12 text-center text-white lg:px-16 lg:py-16">
-        {category && (
-          <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
-            {category.name}
-          </span>
-        )}
-        <h2 className="mt-4 max-w-lg font-serif text-3xl font-normal uppercase leading-[1.05] tracking-wide sm:text-4xl lg:text-[2.5rem]">
-          <Link href={href} className="hover:text-white/80">
-            {post.title}
-          </Link>
-        </h2>
-        <p className="mt-5 max-w-md font-serif text-base leading-relaxed text-white/80 sm:text-lg">
-          {post.excerpt}
-        </p>
-        <p className="mt-4 font-sans text-sm font-semibold text-white">
-          By{" "}
-          <Link
-            href={`/author/${post.author.slug}`}
-            className="hover:underline"
-          >
-            {post.author.name}
-          </Link>
-        </p>
-      </div>
-
-      {/* Image column */}
+    <article className="group">
       <Link
         href={href}
         aria-label={post.title}
-        className="relative z-10 block min-h-[40vh] bg-gray-900 lg:min-h-full"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-gray-100"
       >
         <ArticleImage
           src={post.image}
           alt={post.imageAlt}
           fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover"
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
+      <h3 className="mt-3 font-sans text-sm font-bold leading-snug text-black sm:text-base">
+        <Link href={href} className="hover:text-[var(--color-accent)]">
+          {post.title}
+        </Link>
+      </h3>
+      <p className="mt-1 font-sans text-[10px] font-semibold text-gray-500">
+        <TimeAgo iso={post.publishedAt} />
+      </p>
     </article>
   );
 }
 
-/**
- * Full-bleed dark feature: a background image covers the section, text sits
- * on the left over a dark gradient — matching the provided reference.
- */
-function DarkFeature({ post }: { post: Post }) {
-  const href = `/article/${post.slug}`;
-  const category = getCategory(post.category);
+/** Right-hand sidebar list for the Latest News section. */
+function LatestNewsSidebar({ posts, title }: { posts: Post[]; title: string }) {
   return (
-    <article className="relative min-h-[60vh]">
-      <Link
-        href={href}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="absolute inset-0 z-0"
-      />
-      {/* Background image */}
+    <aside className="pt-4">
+      <h2 className="mb-3 font-sans text-sm font-extrabold uppercase tracking-[0.15em] text-black">
+        {title}
+      </h2>
+      <div className="divide-y divide-gray-200">
+        {posts.map((post) => (
+          <article key={post.slug} className="group flex gap-3 py-4">
+            <Link
+              href={`/article/${post.slug}`}
+              aria-label={post.title}
+              className="relative block aspect-square w-20 shrink-0 overflow-hidden bg-gray-100"
+            >
+              <ArticleImage
+                src={post.image}
+                alt={post.imageAlt}
+                fill
+                sizes="80px"
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
+            <h3 className="font-sans text-sm font-bold leading-snug text-black hover:underline">
+              <Link href={`/article/${post.slug}`}>{post.title}</Link>
+            </h3>
+          </article>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+/** Latest News block matching the requested reference layout:
+ *  main column with a horizontal highlight + 4-column grid on the left,
+ *  and a thumbnail-list sidebar on the right. */
+function LatestNewsSection({ posts }: { posts: Post[] }) {
+  const horizontal = posts[0];
+  const grid = posts.slice(1, 13);
+  const sidebar = posts.slice(13, 21);
+
+  if (!horizontal) return null;
+
+  return (
+    <section className="mt-12">
+      <div className="mb-5 border-b border-black">
+        <h2 className="inline-block border-b-2 border-black pb-2 font-sans text-sm font-extrabold uppercase tracking-[0.15em] text-black">
+          Latest News
+        </h2>
+      </div>
+
+      <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+        <div className="flex flex-col gap-6">
+          <HorizontalCard post={horizontal} />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {grid.map((post) => (
+              <NewsCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </div>
+
+        <LatestNewsSidebar posts={sidebar} title="Trending" />
+      </div>
+    </section>
+  );
+}
+
+/** Section header with an underline rule matching the Latest News header. */
+function SectionHeader({ title }: { title: string }) {
+  return (
+    <div className="mb-5 border-b border-black">
+      <h2 className="inline-block border-b-2 border-black pb-2 font-sans text-sm font-extrabold uppercase tracking-[0.15em] text-black">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+/** Large vertical feature card for the What’s Happening section. */
+function BigVerticalCard({ post }: { post: Post }) {
+  const href = `/article/${post.slug}`;
+  return (
+    <article className="group flex flex-col">
       <Link
         href={href}
         aria-label={post.title}
-        className="absolute inset-0 z-0 bg-gray-900"
+        className="relative block aspect-[4/3] w-full overflow-hidden bg-gray-100"
       >
         <ArticleImage
           src={post.image}
           alt={post.imageAlt}
           fill
-          sizes="100vw"
-          className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 25vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </Link>
+      <h3 className="mt-4 font-sans text-xl font-extrabold leading-tight text-black sm:text-2xl">
+        <Link href={href} className="hover:text-[var(--color-accent)]">
+          {post.title}
+        </Link>
+      </h3>
+      <p className="mt-2 font-sans text-xs font-semibold text-gray-500">
+        <TimeAgo iso={post.publishedAt} />
+      </p>
+    </article>
+  );
+}
 
-      {/* Dark gradient overlay for readability */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-
-      {/* Text */}
-      <div className="relative z-10 flex min-h-[60vh] flex-col items-center justify-center px-6 py-12 text-center text-white lg:items-start lg:px-16 lg:text-left">
-        {category && (
-          <span className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-white/70">
-            {category.name}
-          </span>
-        )}
-        <h2 className="mt-4 max-w-lg font-serif text-3xl font-normal uppercase leading-[1.05] tracking-wide sm:text-4xl lg:text-[2.75rem]">
-          <Link href={href} className="hover:text-white/80">
+/** Compact horizontal card (image left, title right). */
+function CompactHorizontalCard({ post }: { post: Post }) {
+  const href = `/article/${post.slug}`;
+  return (
+    <article className="group flex gap-4">
+      <Link
+        href={href}
+        aria-label={post.title}
+        className="relative block aspect-[16/10] w-1/3 shrink-0 overflow-hidden bg-gray-100"
+      >
+        <ArticleImage
+          src={post.image}
+          alt={post.imageAlt}
+          fill
+          sizes="(max-width: 1024px) 30vw, 15vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </Link>
+      <div className="flex flex-col justify-center">
+        <h3 className="font-sans text-base font-bold leading-snug text-black sm:text-lg">
+          <Link href={href} className="hover:text-[var(--color-accent)]">
             {post.title}
           </Link>
-        </h2>
-        <p className="mt-5 max-w-md font-serif text-base leading-relaxed text-white/80 sm:text-lg">
-          {post.excerpt}
-        </p>
-        <p className="mt-4 font-sans text-sm font-semibold text-white">
-          By{" "}
-          <Link
-            href={`/author/${post.author.slug}`}
-            className="hover:underline"
-          >
-            {post.author.name}
-          </Link>
+        </h3>
+        <p className="mt-1 font-sans text-[10px] font-semibold text-gray-500">
+          <TimeAgo iso={post.publishedAt} />
         </p>
       </div>
     </article>
   );
+}
+
+/** Compact image-above-title card for the middle grid. */
+function CompactNewsCard({ post }: { post: Post }) {
+  const href = `/article/${post.slug}`;
+  return (
+    <article className="group">
+      <Link
+        href={href}
+        aria-label={post.title}
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-gray-100"
+      >
+        <ArticleImage
+          src={post.image}
+          alt={post.imageAlt}
+          fill
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 15vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+        />
+      </Link>
+      <h3 className="mt-2 font-sans text-sm font-bold leading-snug text-black">
+        <Link href={href} className="hover:text-[var(--color-accent)]">
+          {post.title}
+        </Link>
+      </h3>
+      <p className="mt-1 font-sans text-[10px] font-semibold text-gray-500">
+        <TimeAgo iso={post.publishedAt} />
+      </p>
+    </article>
+  );
+}
+
+/** Right-hand sidebar list used in the What’s Happening section. */
+function WhatsHappeningSidebar({ posts, title }: { posts: Post[]; title: string }) {
+  return (
+    <aside className="pt-4">
+      <h2 className="mb-3 font-sans text-sm font-extrabold uppercase tracking-[0.15em] text-black">
+        {title}
+      </h2>
+      <div className="divide-y divide-gray-200">
+        {posts.map((post) => (
+          <article key={post.slug} className="group flex gap-3 py-4">
+            <Link
+              href={`/article/${post.slug}`}
+              aria-label={post.title}
+              className="relative block aspect-square w-20 shrink-0 overflow-hidden bg-gray-100"
+            >
+              <ArticleImage
+                src={post.image}
+                alt={post.imageAlt}
+                fill
+                sizes="80px"
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            </Link>
+            <h3 className="font-sans text-sm font-bold leading-snug text-black hover:underline">
+              <Link href={`/article/${post.slug}`}>{post.title}</Link>
+            </h3>
+          </article>
+        ))}
+      </div>
+    </aside>
+  );
+}
+
+/** What’s Happening block matching the requested reference layout:
+ *  big vertical card on the left, a middle column with two horizontal
+ *  highlights + a 4-column grid, and a thumbnail-list sidebar on the right. */
+function WhatsHappeningSection({ posts }: { posts: Post[] }) {
+  const featured = posts[0];
+  const middleHighlights = posts.slice(1, 3);
+  const middleGrid = posts.slice(3, 11);
+  const sidebar = posts.slice(11, 19);
+
+  if (!featured) return null;
+
+  return (
+    <section className="mt-12">
+      <SectionHeader title="What's Happening" />
+
+      <div className="grid gap-8 lg:grid-cols-[1fr_2fr_340px]">
+        <BigVerticalCard post={featured} />
+
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6">
+            {middleHighlights.map((post) => (
+              <CompactHorizontalCard key={post.slug} post={post} />
+            ))}
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {middleGrid.map((post) => (
+              <CompactNewsCard key={post.slug} post={post} />
+            ))}
+          </div>
+        </div>
+
+        <WhatsHappeningSidebar posts={sidebar} title="Most Read" />
+      </div>
+    </section>
+  );
+}
+
+/** Consume posts sequentially so sections never reuse the same article,
+ *  even when the total number of posts is smaller than the full layout. */
+function take<T>(arr: T[], n: number): [T[], T[]] {
+  return [arr.slice(0, n), arr.slice(n)];
 }
 
 export default async function Home() {
   const posts = await getAllPosts();
 
-  const hero = posts[0];
-  const todaysMix = posts.slice(1, 5);
-  const lede = posts[5];
-  const ledeCarousel = posts.slice(6, 11);
-  const profile = posts[11];
-  const puzzles = posts.slice(12, 17);
-  const darkFeature = posts[17];
-  const shoutsMurmurs = posts.slice(18, 23);
-
-  const ledeCategory = lede ? getCategory(lede.category) : null;
-  const puzzlesCategory = dominantCategory(puzzles);
-  const shoutsCategory = dominantCategory(shoutsMurmurs);
+  const [topPosts, afterTop] = take(posts, 9);
+  const latestNewsPosts = afterTop.slice(0, 18);
+  const whatsHappeningPosts = afterTop.slice(18, 36);
 
   return (
     <>
       <JsonLd data={collectionPageLd("Latest News", "/", posts)} />
       <h1 className="sr-only">Latest news</h1>
 
-      {/* Full-bleed hero — negative top margin cancels main padding so it
-          sits flush under the sticky black header. */}
-      {hero && (
-        <section className="relative -mt-6 w-screen -translate-x-1/2 left-1/2 bg-black">
-          <HeroStory post={hero} />
-        </section>
-      )}
+      {/* HuffPost-style top section with right sidebar */}
+      <TopSection posts={topPosts} />
 
-      {/* Today's Mix */}
-      <section className="mt-12">
-        <h2 className="mb-8 text-center font-serif text-2xl font-normal uppercase tracking-wide sm:text-3xl">
-          Today&rsquo;s Mix
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {todaysMix.map((post) => (
-            <MixCard key={post.slug} post={post} />
-          ))}
-        </div>
-      </section>
+      {/* Latest News grid */}
+      <LatestNewsSection posts={latestNewsPosts} />
 
       <AdSlot id="ad-home-1" />
 
-      {/* The Lede */}
-      {lede && (
-        <section className="relative mt-12 w-screen -translate-x-1/2 left-1/2 bg-white">
-          <LedeStory post={lede} />
-        </section>
-      )}
-
-      {/* The Lede carousel */}
-      <section className="mt-12">
-        <h2 className="text-center font-serif text-2xl font-normal uppercase tracking-wide sm:text-3xl">
-          The Lede
-        </h2>
-        <p className="mt-2 text-center font-serif text-base italic text-gray-600">
-          {ledeCategory ? `Spotlight on ${ledeCategory.name}` : "A daily column on what you need to know."}
-        </p>
-        <div className="mt-8">
-          <LedeCarousel posts={ledeCarousel} />
-        </div>
-      </section>
-
-      {/* Profiles feature */}
-      {profile && (
-        <section className="relative mt-12 w-screen -translate-x-1/2 left-1/2 bg-black">
-          <ProfileFeature post={profile} />
-        </section>
-      )}
-
-      {/* Puzzles carousel */}
-      <section className="mt-12">
-        <h2 className="text-center font-serif text-2xl font-normal uppercase tracking-wide sm:text-3xl">
-          {puzzlesCategory ? puzzlesCategory.name : "Baltic Mix"}
-        </h2>
-        <p className="mt-2 text-center font-serif text-base italic text-gray-600">
-          {puzzlesCategory ? `More from ${puzzlesCategory.name}` : "Stories from across the Baltic region."}
-        </p>
-        <div className="mt-8">
-          <LedeCarousel posts={puzzles} />
-        </div>
-      </section>
-
-      {/* Dark full-bleed feature */}
-      {darkFeature && (
-        <section className="relative mt-12 w-screen -translate-x-1/2 left-1/2 bg-black">
-          <DarkFeature post={darkFeature} />
-        </section>
-      )}
-
-      <AdSlot id="ad-home-2" />
-
-      {/* Shouts & Murmurs carousel */}
-      <section className="mt-12">
-        <h2 className="text-center font-serif text-2xl font-normal uppercase tracking-wide sm:text-3xl">
-          {shoutsCategory ? shoutsCategory.name : "Baltic Voices"}
-        </h2>
-        <p className="mt-2 text-center font-serif text-base italic text-gray-600">
-          {shoutsCategory ? `More from ${shoutsCategory.name}` : "Opinion, commentary, and voices from the Baltic region."}
-        </p>
-        <div className="mt-8">
-          <LedeCarousel posts={shoutsMurmurs} />
-        </div>
-      </section>
+      {/* What’s Happening block */}
+      <WhatsHappeningSection posts={whatsHappeningPosts} />
     </>
   );
 }
