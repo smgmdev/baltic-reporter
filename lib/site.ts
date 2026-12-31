@@ -6,7 +6,7 @@
 /** The live production domain. Canonical URLs, the sitemap, OG tags, and
  * JSON-LD must all use this — never the per-deploy *.vercel.app URL, or Google
  * rejects the sitemap with "URL not allowed" (cross-domain). */
-const PRODUCTION_URL = "https://balticreporter.com";
+const PRODUCTION_URL = "https://balticreporter.eu";
 
 function resolveSiteUrl(): string {
   // 1. Explicit override always wins.

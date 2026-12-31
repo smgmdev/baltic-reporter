@@ -126,7 +126,7 @@ export default async function RootLayout({
 
         {/* Google Tag Manager */}
         <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-K3NBSMSQ"
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-PLWXQV24"
           strategy="beforeInteractive"
         />
         <Script id="gtm-init" strategy="beforeInteractive">

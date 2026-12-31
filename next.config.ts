@@ -39,8 +39,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: "www.balticreporter.com" }],
-        destination: "https://balticreporter.com/:path*",
+        has: [{ type: "host", value: "www.balticreporter.eu" }],
+        destination: "https://balticreporter.eu/:path*",
         permanent: true,
       },
     ];
